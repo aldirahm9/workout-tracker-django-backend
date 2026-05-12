@@ -1,0 +1,110 @@
+# PRD → Structured Task Breakdown
+
+Load this skill when asked to break down a PRD (or feature specification) into incremental, reviewable, mergeable implementation tasks.
+
+## Workflow
+
+### 1. Read the PRD
+
+Read the PRD file thoroughly. Identify all:
+- Models and their fields, relationships, constraints
+- API endpoints (method, path, auth requirements)
+- Validation rules and business logic
+- Non-functional requirements
+
+### 2. Define Implementation Phases
+
+Break the work into phases where each phase:
+- Is independently **reviewable** (can be reviewed in a single PR)
+- Is independently **mergeable** (does not break `main`)
+- Produces a **working state** (tests pass, `manage.py check` passes)
+- Builds on previous phases
+
+### 3. Phase Structure
+
+Each phase must produce:
+
+```
+task/planned/TASK-XXX-PHASE-N-description.md
+```
+
+Containing:
+
+```markdown
+# Phase N: <title>
+
+## Objective
+What this phase delivers.
+
+## Scope
+- Files to create
+- Files to modify
+- Specific changes (models, serializers, views, URLs, tests)
+
+## Dependencies
+- Which phases must be merged first
+
+## Acceptance Criteria
+- [ ] Checklist of what must work after this phase
+
+## Test Plan
+- How to verify this phase (specific test commands)
+```
+
+### 4. Standard Phase Template for Django REST APIs
+
+Use this template for a Django REST project:
+
+#### Phase 1: Project Scaffold & Configuration
+- Ensure settings are complete (DRF, CORS, JWT, installed apps)
+- Health-check endpoint
+- Database configuration
+- `manage.py check` passes
+
+#### Phase 2: Users App (Auth)
+- User model
+- Register, Login, Refresh endpoints
+- Token configuration
+- Tests for auth flow
+
+#### Phase 3: Core App — Models & Migrations
+- All models (as defined in PRD)
+- Migrations
+- Admin registration
+- `python manage.py check` passes with no warnings
+
+#### Phase 4: Core App — Read Endpoints
+- List + detail views (GET only)
+- Serializers
+- URL routing
+- Permissions
+- Tests: listing, filtering, pagination, auth enforcement
+
+#### Phase 5: Core App — Write Endpoints
+- Create, Update, Delete views (POST, PUT, DELETE)
+- Validation rules
+- Nested writes (e.g., creating a resource with children in one request)
+- Tests: CRUD, validation errors, permission denial
+
+#### Phase 6: Polish
+- Filtering options
+- Ordering
+- Search
+- Edge cases (deletion protection, cascades)
+- Final test pass
+
+### 5. Adjust Phase Boundaries
+
+Adjust based on PRD complexity:
+- **Small PRD** (1-2 models): merge phases 3+4, 5+6
+- **Large PRD** (4+ models): split phases per model app
+- **Complex nesting** (3+ level deep): add a dedicated phase for nested writes
+
+### 6. Validation
+
+Before finalizing the plan:
+- [ ] Every model from the PRD is covered
+- [ ] Every endpoint has a phase
+- [ ] Every validation rule has a test
+- [ ] No phase depends on a future phase
+- [ ] Each phase produces a working commit (tests pass)
