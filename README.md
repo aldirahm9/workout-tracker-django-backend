@@ -1,5 +1,7 @@
 # Workout Tracker API
 
+> **Educational Project** — This repository is built for learning purposes, exploring Django REST Framework and AI-assisted development workflows.
+
 Django REST Framework backend for tracking workouts, exercises, and muscle groups.
 
 ## Status
