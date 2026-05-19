@@ -87,6 +87,16 @@ gh pr create \
 
 - Include a summary of changes, related tasks, and any breaking changes in the PR description
 
+### 6. Merge the PR
+
+Always merge with **squash**:
+
+```bash
+gh pr merge <number> --squash --subject "<imperative-mood summary>"
+```
+
+The merge commit subject line must be in imperative mood, concise, and describe the entire PR's changes (e.g., "Add exercise search and filtering").
+
 ## Git Workflow
 
 - Commit messages: imperative mood, concise ("Add exercise search filter")
